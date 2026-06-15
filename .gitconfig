@@ -1,0 +1,25 @@
+[filter "lfs"]
+	smudge = git-lfs smudge -- %f
+	process = git-lfs filter-process
+	required = true
+	clean = git-lfs clean -- %f
+[user]
+	name = alexandr1181
+	email = alexandr1181@yahoo.com
+[safe]
+	directory = C:/C:\\cmdr\\vendor\\bin\\vscode_init.end
+	directory = D:/bot/TypeScript
+	directory = C:/bin/bashrc
+	directory = C:/docker
+[core]
+	autocrlf = input
+	editor = code --wait
+[credential]git 
+	helper = win credential
+[alias]
+	NAME = command
+	co = checkout
+	br = branch
+	ci = commit
+[init]
+	defaultBranch = main

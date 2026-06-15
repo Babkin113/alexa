@@ -1,0 +1,17 @@
+{
+	"folders": [
+		{
+			"path": ".."
+		},
+		{
+			"name": " @ 204fa1f",
+			"uri": "gitlens://7b22726566223a2232303466613166666633633038656436633963633561373230616464643933306562373261616138222c227265706f50617468223a22633a2f227d/c:/?{\"ref\":\"204fa1f\"}"
+		}
+	],
+	"settings": {
+		"terminal.integrated.autoReplies": {},
+		"terminal.integrated.cursorBlinking": true,
+		"terminal.integrated.cursorStyle": "line",
+		"terminal.integrated.defaultProfile.linux": "true"
+	}
+}

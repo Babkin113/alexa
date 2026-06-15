@@ -1,0 +1,17 @@
+from json import tool
+
+# Install the latest version of a program,
+# ignoring go.mod in the current directory (if any).
+go install golang.org/x/tools/gopls@latest # type: ignore
+
+# Install a specific version of a program.
+go install golang.org/x/tools/gopls@v0.6.4 # type: ignore
+
+# Install a program at the version selected by the module in the current directory.
+go install golang.org/x/tools/gopls # type: ignore
+
+# Install all programs in a directory.
+go: install /cmd/... # type: ignore
+
+[tool.poetry]
+name="my-supper-project"

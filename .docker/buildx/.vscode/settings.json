@@ -1,0 +1,24 @@
+{
+    "ansible.python.interpreterPath": "c:\\Users\\alexa\\AppData\\Local\\Programs\\Python\\Python313\\python.exe",
+    "quokka.colors": {
+
+        "covered": "#62b455",
+        "errorPath": "#ffa0a0",
+        "errorSource": "#fe536a",
+        "notCovered": "#cccccc",
+        "partiallyCovered": "#d2a032"
+    },
+    "quokka.darkTheme.error.decorationAttachmentRenderOptions": {
+       
+        "border": null,
+        "borderColor": null,
+        "fontStyle": null,
+        "fontWeight": null,
+        "textDecoration": null,
+        "color": "#fe536a",
+        "backgroundColor": null,
+        "margin": "1.2em",
+        "width": null,
+        "height": null
+    }
+}

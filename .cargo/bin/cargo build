@@ -1,0 +1,59 @@
+# [inline(never)]
+fn foo(a: u32, b: u32) {
+    let sub = a - b;
+    println!("{sub}");
+}
+
+fn main() {
+    foo(1, 2);
+    println!("done")
+}
+
+(lldb) debug_info show --file "D:\\rust\\playground\\playground\\target\\debug\\playground.exe"
+(lldb) warning: (x86_64) D:\rust\playground\playground\target\debug\playground.exe unable to locate separate debug file (dwo, dwp). Debugging will be degraded.     
+warning: (x86_64) D:\rust\playground\playground\target\debug\playground.exe unable to locate separate debug file (dwo, dwp). Debugging will be degraded.
+(lldb)
+    D:\rust\playground\playground\src\main.rs\@\0wrp7tmmckp5u2ol6kr1vbshl
+    D:\rust\playground\playground\src\main.rs\@\16oqvu94sbgv5804e065j3ft2
+    D:\rust\playground\playground\src\main.rs\@\32cgklx0laso3y7yagqufcr01
+    D:\rust\playground\playground\src\main.rs\@\7l3vqaj5c5vob5fwi6bnxi3eg
+    D:\rust\playground\playground\src\main.rs\@\7onpk6wgn2zs6dtal48y3sacl
+    D:\rust\playground\playground\src\main.rs\@\9j91qktqnpjze7no4ktnup5l8
+    D:\rust\playground\playground\src\main.rs\@\amjox3g1vmofhzd00kd1a9n1h
+
+    break list
+Current breakpoints:
+1: file = 'd:\rust\playground\playground\src\main.rs', line = 8, exact_match = 0, locations = 1, resolved = 1, hit count = 1
+
+  1.1: where = playground.exe`playground::main + 4 at main.rs:8:5, address = 0x00007ff7ccaf1644, resolved, hit count = 1 
+
+2: name = 'rust_panic', locations = 0 (pending)
+
+  Names:
+    rust_panic
+    (lldb) image lookup -n rust_panic
+(lldb) image lookup -r -n rust_panic
+8 matches found in D:\rust\playground\playground\target\debug\playground.exe:
+        Address: playground.exe[0x0000000140005e20] (playground.exe..text + 20000)
+        Summary: playground.exe`core::ptr::drop_in_place<std::panicking::rust_panic_without_hook::RewrapBox>
+        Address: playground.exe[0x0000000140043310] (playground.exe..text + 271120)
+        Summary: playground.exe`std::panicking::rust_panic_without_hook
+        Address: playground.exe[0x0000000140043094] (playground.exe..text + 270484)
+        Summary: playground.exe`std::panicking::rust_panic_with_hook
+        Address: playground.exe[0x0000000140043430] (playground.exe..text + 271408)
+        Summary: playground.exe`__rustc::rust_panic
+        Address: playground.exe[0x00000001400433e0] (playground.exe..text + 271328)
+        Summary: playground.exe`<std::panicking::rust_panic_without_hook::RewrapBox as core::panic::PanicPayload>::take_box
+        Address: playground.exe[0x0000000140043400] (playground.exe..text + 271360)
+        Summary: playground.exe`<std::panicking::rust_panic_without_hook::RewrapBox as core::panic::PanicPayload>::get
+        Address: playground.exe[0x0000000140043410] (playground.exe..text + 271376)
+        Summary: playground.exe`<std::panicking::rust_panic_without_hook::RewrapBox as core::fmt::Display>::fmt
+        Address: playground.exe[0x000000014005bc50] (playground.exe..text + 371792)
+        Summary: playground.exe`__rustc::__rust_panic_cleanup
+
+ br s -r rust_panic
+Breakpoint 3: 8 locations.
+ br s -r "rust_panic$"
+Breakpoint 3: where = playground.exe`__rustc::rust_panic + 16, address = 0x00007ff7ccb33440
+log goes here
+

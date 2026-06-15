@@ -1,0 +1,28 @@
+sudo apt update
+sudo apt install -y docker.io docker-compose-plugin
+sudo systemctl enable --now docker
+sudo chmod +x /usr/local/bin/docker-compose
+A   chat.your-domain.com  -> <white IP VDS/VPS>
+CNAME groups.chat.your-domain.com-> chat.your-domain.com
+CNAME share.chat.your-domain.com-> chat.your-domain.com
+
+# Web/ACME
+sudo ufw allow 80/tcp
+sudo ufw allow 443/tcp
+
+# XMPP
+sudo ufw allow 5222/tcp  # c2s
+sudo ufw allow 5269/tcp  # s2s (federation,optional)
+
+# STUN/TURN(basic and alternative)
+sudo ufw allow 3478/tcp
+sudo ufw allow 3478/udp
+sudo ufw allow 3479/tcp
+sudo ufw allow 3479/udp
+sudo ufw allow 5349/tcp        # TLS
+sudo ufw allow 5349/udp
+sudo ufw allow 5350/tcp
+sudo ufw allow 5350/udp
+
+#RTP-the relay  TURN(media)
+sudo ufw allow 5000/tcp
